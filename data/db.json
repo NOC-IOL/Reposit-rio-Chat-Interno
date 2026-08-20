@@ -1,0 +1,293 @@
+{
+  "users": [
+    {
+      "id": "aa167a27-134d-4703-b16c-bd763694151e",
+      "username": "admin",
+      "displayName": "Administrador",
+      "passwordHash": "$2a$10$RlYVu2Ke2ZLB8tk6DEJjh.a5xLhBVBosO1kFI..WQiIgdImrHnK0e",
+      "role": "admin",
+      "color": "#5a3d6b",
+      "createdAt": "2026-08-15T18:51:52.940Z",
+      "avatarFilename": "d49d0754-31bd-4313-b4e6-520aaa018e10.png"
+    },
+    {
+      "id": "ecb82fe3-6cb7-4d1f-a1f2-f24c2b614dac",
+      "username": "ryan",
+      "displayName": "Ryan Rodrigues",
+      "passwordHash": "$2a$10$RzAI71DORi8WPAZ40OYzXuWMXhN.2b04H56DaI/fV5PkGfmbTyCOq",
+      "role": "user",
+      "color": "#1f5aa8",
+      "email": "ryanrpdrigues123@gmail.com",
+      "cpf": "03054457583",
+      "phone": "",
+      "birthDate": "",
+      "sector": "CEO",
+      "createdAt": "2026-08-16T22:57:44.613Z"
+    },
+    {
+      "id": "dedb580b-794f-4a5e-a5bc-11890d2c75b5",
+      "username": "Wendell",
+      "displayName": "wendell",
+      "passwordHash": "$2a$10$xwSWqGvOxJJW8PIvuAnP4umCpEQthkx.kzceYXSQwtabQzGOreItm",
+      "role": "user",
+      "color": "#c97b1f",
+      "email": "",
+      "cpf": "",
+      "phone": "",
+      "birthDate": "",
+      "sector": "",
+      "createdAt": "2026-08-17T00:48:25.244Z"
+    }
+  ],
+  "groups": [
+    {
+      "id": "grp_8a0ea752-6e06-49a2-b7e7-75eeb64b8492",
+      "name": "GERAL",
+      "description": "",
+      "members": [],
+      "createdBy": "aa167a27-134d-4703-b16c-bd763694151e",
+      "createdAt": "2026-08-15T19:17:11.533Z",
+      "groupAdmins": []
+    },
+    {
+      "id": "grp_19271eee-f700-4cea-ba5f-2a948b28f581",
+      "name": "REDE IOL GERAL",
+      "description": "",
+      "members": [],
+      "createdBy": "aa167a27-134d-4703-b16c-bd763694151e",
+      "createdAt": "2026-08-16T03:38:15.152Z",
+      "groupAdmins": []
+    },
+    {
+      "id": "grp_3bae1c28-e0c8-44ce-b7ea-ad1bd8bf2860",
+      "name": "UNIDADE OLINDINA",
+      "description": "",
+      "members": [],
+      "createdBy": "aa167a27-134d-4703-b16c-bd763694151e",
+      "createdAt": "2026-08-16T03:38:15.167Z",
+      "groupAdmins": []
+    },
+    {
+      "id": "grp_a2321664-f159-436c-a929-79b2e887b4f6",
+      "name": "UNIDADE RIBEIRA DO AMPARO",
+      "description": "",
+      "members": [],
+      "createdBy": "aa167a27-134d-4703-b16c-bd763694151e",
+      "createdAt": "2026-08-16T03:38:15.172Z",
+      "groupAdmins": []
+    },
+    {
+      "id": "grp_233d523d-1eb1-4532-b189-1130bb2cbd90",
+      "name": "UNIDADE CIPO",
+      "description": "",
+      "members": [],
+      "createdBy": "aa167a27-134d-4703-b16c-bd763694151e",
+      "createdAt": "2026-08-16T03:38:15.173Z",
+      "groupAdmins": []
+    },
+    {
+      "id": "grp_d83dde66-27f2-439e-bb6f-95cf549dabd6",
+      "name": "UNIDADE SATIRO DIAS",
+      "description": "",
+      "members": [],
+      "createdBy": "aa167a27-134d-4703-b16c-bd763694151e",
+      "createdAt": "2026-08-16T03:38:15.177Z",
+      "groupAdmins": []
+    },
+    {
+      "id": "grp_29da606d-b4cf-42d2-8a3b-c63f5e1c4ebf",
+      "name": "UNIDADE CRISOPOLIS",
+      "description": "",
+      "members": [],
+      "createdBy": "aa167a27-134d-4703-b16c-bd763694151e",
+      "createdAt": "2026-08-16T03:38:15.179Z",
+      "groupAdmins": []
+    },
+    {
+      "id": "grp_c191dc1f-13b0-4bb5-979d-4e96d073b2f2",
+      "name": "UNIDADE ITAMIRA",
+      "description": "",
+      "members": [],
+      "createdBy": "aa167a27-134d-4703-b16c-bd763694151e",
+      "createdAt": "2026-08-16T03:38:15.187Z",
+      "groupAdmins": []
+    },
+    {
+      "id": "grp_adec796a-c472-44f9-847b-5dbca5b11c3e",
+      "name": "UNIDADE APORA",
+      "description": "",
+      "members": [],
+      "createdBy": "aa167a27-134d-4703-b16c-bd763694151e",
+      "createdAt": "2026-08-16T03:38:15.204Z",
+      "groupAdmins": []
+    },
+    {
+      "id": "grp_7d3fcd49-f6ff-4015-9140-87d205913c2f",
+      "name": "UNIDADE ACAJUTIBA",
+      "description": "",
+      "members": [],
+      "createdBy": "aa167a27-134d-4703-b16c-bd763694151e",
+      "createdAt": "2026-08-16T03:38:15.219Z",
+      "groupAdmins": []
+    },
+    {
+      "id": "grp_20be6380-6ac9-4ae5-8db2-23b0115420d2",
+      "name": "UNIDADE ENTRE RIOS",
+      "description": "",
+      "members": [],
+      "createdBy": "aa167a27-134d-4703-b16c-bd763694151e",
+      "createdAt": "2026-08-16T03:38:15.235Z",
+      "groupAdmins": []
+    },
+    {
+      "id": "grp_20086de4-0f95-42bd-8431-ba3ae9e92a4c",
+      "name": "UNIDADE INHAMBUPE",
+      "description": "",
+      "members": [],
+      "createdBy": "aa167a27-134d-4703-b16c-bd763694151e",
+      "createdAt": "2026-08-16T03:38:15.251Z",
+      "groupAdmins": []
+    },
+    {
+      "id": "grp_3f219b9c-e837-48a7-83ee-013b8bcfdf51",
+      "name": "UNIDADE SUBAUMA",
+      "description": "",
+      "members": [],
+      "createdBy": "aa167a27-134d-4703-b16c-bd763694151e",
+      "createdAt": "2026-08-16T03:38:15.268Z",
+      "groupAdmins": []
+    }
+  ],
+  "messages": [
+    {
+      "id": "5a00c848-50e9-4ffb-a176-0fd95894f313",
+      "conversationId": "dm_aa167a27-134d-4703-b16c-bd763694151e_e8eb4928-2c7c-4f16-907c-d5da8a3cfe12",
+      "senderId": "aa167a27-134d-4703-b16c-bd763694151e",
+      "text": "ryan",
+      "createdAt": "2026-08-16T03:38:48.135Z"
+    },
+    {
+      "id": "49f74193-836f-4899-bc22-3cee834ae0fd",
+      "conversationId": "dm_aa167a27-134d-4703-b16c-bd763694151e_e8eb4928-2c7c-4f16-907c-d5da8a3cfe12",
+      "senderId": "aa167a27-134d-4703-b16c-bd763694151e",
+      "text": "ola",
+      "createdAt": "2026-08-16T03:38:49.410Z"
+    },
+    {
+      "id": "c28af59e-ee54-467a-a5c8-69991c07890c",
+      "conversationId": "dm_aa167a27-134d-4703-b16c-bd763694151e_e8eb4928-2c7c-4f16-907c-d5da8a3cfe12",
+      "senderId": "aa167a27-134d-4703-b16c-bd763694151e",
+      "text": null,
+      "attachment": {
+        "type": "audio",
+        "filename": "9bf69c60-cc84-4818-aa7e-b11e7e264ccc.webm",
+        "mimeType": "audio/webm",
+        "originalName": "audio.webm"
+      },
+      "createdAt": "2026-08-16T03:53:36.094Z"
+    },
+    {
+      "id": "0019f6b8-92b5-4d17-a7f5-bb7e34386c81",
+      "conversationId": "dm_aa167a27-134d-4703-b16c-bd763694151e_e8eb4928-2c7c-4f16-907c-d5da8a3cfe12",
+      "senderId": "aa167a27-134d-4703-b16c-bd763694151e",
+      "text": null,
+      "attachment": {
+        "type": "audio",
+        "filename": "805f0385-f1de-4146-9e0b-0cce83180ac0.webm",
+        "mimeType": "audio/webm",
+        "originalName": "audio.webm"
+      },
+      "createdAt": "2026-08-16T03:53:48.860Z"
+    },
+    {
+      "id": "f475e811-996e-4520-88f1-72ab0077cf96",
+      "conversationId": "dm_aa167a27-134d-4703-b16c-bd763694151e_e8eb4928-2c7c-4f16-907c-d5da8a3cfe12",
+      "senderId": "aa167a27-134d-4703-b16c-bd763694151e",
+      "text": null,
+      "attachment": {
+        "type": "audio",
+        "filename": "65c0661f-5811-457c-b8a4-fc38860bd809.webm",
+        "mimeType": "audio/webm",
+        "originalName": "audio.webm"
+      },
+      "createdAt": "2026-08-16T03:59:47.635Z"
+    },
+    {
+      "id": "ec9fa238-102e-4a39-8216-4ca4071d914c",
+      "conversationId": "dm_7f8e1e75-1fd7-4404-9530-6278510e77ae_e3aacfe2-7fc7-4ef9-ac0c-e232789c40b4",
+      "senderId": "e3aacfe2-7fc7-4ef9-ac0c-e232789c40b4",
+      "text": "segredo entre A e B",
+      "attachment": null,
+      "createdAt": "2026-08-16T22:55:55.384Z"
+    },
+    {
+      "id": "0e0ea7a8-831a-4e5a-b58a-8c883175ce41",
+      "conversationId": "dm_aa167a27-134d-4703-b16c-bd763694151e_ecb82fe3-6cb7-4d1f-a1f2-f24c2b614dac",
+      "senderId": "aa167a27-134d-4703-b16c-bd763694151e",
+      "text": "oi",
+      "attachment": null,
+      "createdAt": "2026-08-17T00:07:20.119Z"
+    },
+    {
+      "id": "c86bd6dd-4d77-4048-bfe9-044760084e70",
+      "conversationId": "dm_aa167a27-134d-4703-b16c-bd763694151e_ecb82fe3-6cb7-4d1f-a1f2-f24c2b614dac",
+      "senderId": "ecb82fe3-6cb7-4d1f-a1f2-f24c2b614dac",
+      "text": "tudo bem??",
+      "attachment": null,
+      "createdAt": "2026-08-17T00:07:49.596Z"
+    },
+    {
+      "id": "45cb1a3e-fc83-481f-a8d3-bbde130cea3f",
+      "conversationId": "dm_aa167a27-134d-4703-b16c-bd763694151e_ecb82fe3-6cb7-4d1f-a1f2-f24c2b614dac",
+      "senderId": "ecb82fe3-6cb7-4d1f-a1f2-f24c2b614dac",
+      "text": "tudo bem sim e cm vc?",
+      "attachment": null,
+      "createdAt": "2026-08-17T00:08:05.206Z"
+    },
+    {
+      "id": "69ecfa51-63d0-49bc-bf8d-773ad5a93028",
+      "conversationId": "dm_aa167a27-134d-4703-b16c-bd763694151e_ecb82fe3-6cb7-4d1f-a1f2-f24c2b614dac",
+      "senderId": "ecb82fe3-6cb7-4d1f-a1f2-f24c2b614dac",
+      "text": "oi",
+      "attachment": null,
+      "createdAt": "2026-08-17T00:08:18.363Z"
+    },
+    {
+      "id": "71cc1750-cfc4-4215-8c4d-c83b88e6dea0",
+      "conversationId": "dm_aa167a27-134d-4703-b16c-bd763694151e_ecb82fe3-6cb7-4d1f-a1f2-f24c2b614dac",
+      "senderId": "aa167a27-134d-4703-b16c-bd763694151e",
+      "text": null,
+      "attachment": {
+        "type": "image",
+        "filename": "36ee989a-2f3e-457b-ab79-7385981efbe6.png",
+        "mimeType": "image/png",
+        "originalName": "Captura de tela 2026-08-15 155329.png"
+      },
+      "createdAt": "2026-08-17T00:25:14.844Z"
+    },
+    {
+      "id": "25a089c3-43cc-4b7c-990c-0fad73474f0e",
+      "conversationId": "dm_aa167a27-134d-4703-b16c-bd763694151e_ecb82fe3-6cb7-4d1f-a1f2-f24c2b614dac",
+      "senderId": "ecb82fe3-6cb7-4d1f-a1f2-f24c2b614dac",
+      "text": "oi",
+      "attachment": null,
+      "createdAt": "2026-08-17T00:26:06.028Z"
+    },
+    {
+      "id": "354ff468-eb42-42aa-805f-1e3a1d929d44",
+      "conversationId": "dm_aa167a27-134d-4703-b16c-bd763694151e_ecb82fe3-6cb7-4d1f-a1f2-f24c2b614dac",
+      "senderId": "aa167a27-134d-4703-b16c-bd763694151e",
+      "text": "nos podemos",
+      "attachment": null,
+      "createdAt": "2026-08-18T23:25:01.798Z"
+    }
+  ],
+  "reads": {
+    "aa167a27-134d-4703-b16c-bd763694151e": {
+      "dm_aa167a27-134d-4703-b16c-bd763694151e_ecb82fe3-6cb7-4d1f-a1f2-f24c2b614dac": "2026-08-18T03:14:17.512Z"
+    },
+    "ecb82fe3-6cb7-4d1f-a1f2-f24c2b614dac": {
+      "dm_aa167a27-134d-4703-b16c-bd763694151e_ecb82fe3-6cb7-4d1f-a1f2-f24c2b614dac": "2026-08-19T04:02:24.473Z"
+    }
+  }
+}

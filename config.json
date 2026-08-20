@@ -1,0 +1,9 @@
+{
+  "port": 3000,
+  "sessionSecret": "7f52a67f7a796c2b3d9ac8f58329673f9dc35364e727ad006b66d62b1163a767",
+  "adminUsername": "admin",
+  "adminPassword": "TrocarSenha123!",
+  "trustProxy": false,
+  "secureCookies": false,
+  "corsOrigins": []
+}

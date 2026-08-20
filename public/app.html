@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>REDEIOL</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+
+<div class="shell">
+  <nav class="rail">
+    <div class="rail-logo" aria-hidden="true">
+      <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 205 95 C 150 40, 70 55, 62 115 C 55 165, 100 195, 155 185" fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round"/>
+        <circle cx="205" cy="95" r="22" fill="#f0a830"/>
+        <text x="66" y="232" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="170" fill="#ffffff">R</text>
+      </svg>
+    </div>
+
+    <span class="rail-indicator" id="rail-indicator"></span>
+    <button class="rail-btn ripple-host active" data-rail="dms" title="Conversas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    </button>
+    <button class="rail-btn ripple-host" data-rail="groups" title="Grupos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    </button>
+    <button class="rail-btn ripple-host" data-rail="photos" title="Biblioteca de fotos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+    </button>
+    <button id="supervision-btn" class="rail-btn ripple-host" data-rail="supervision" hidden title="Supervisão de conversas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+    </button>
+
+    <div class="rail-spacer"></div>
+
+    <button id="admin-btn" class="rail-btn ripple-host" hidden title="Configurações">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+    <button class="rail-btn ripple-host" id="user-chip" title="Meu perfil">
+      <span class="avatar" id="my-avatar"></span>
+    </button>
+
+    <div class="dropdown dropdown-rail" id="user-menu" hidden>
+      <div class="dropdown-user-name" id="my-name">—</div>
+      <input type="file" id="avatar-input" accept="image/*" hidden />
+      <button id="change-avatar-btn">Alterar foto de perfil</button>
+      <button id="remove-avatar-btn" hidden>Remover foto de perfil</button>
+      <button id="change-password-btn">Alterar minha senha</button>
+      <button id="logout-btn">Sair</button>
+    </div>
+  </nav>
+
+  <div class="list-panel" id="list-panel">
+    <div class="list-panel-header">
+      <h1 id="list-title">Conversas</h1>
+      <button id="new-chat-btn" class="icon-btn ripple-host" title="Nova conversa">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+      </button>
+    </div>
+    <div class="list-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="search-input" type="text" placeholder="Buscar colaborador ou grupo" />
+    </div>
+    <div class="filter-chips" id="dm-filter-chips">
+      <span class="filter-chip-indicator" id="filter-chip-indicator"></span>
+      <button class="filter-chip active" data-filter="all">Tudo</button>
+      <button class="filter-chip" data-filter="unread">Não lidas<span class="filter-chip-badge" id="unread-filter-badge" hidden>0</span></button>
+    </div>
+    <div class="list" id="dm-list"></div>
+    <div class="list" id="group-list" hidden></div>
+  </div>
+
+  <section class="chat" id="chat-empty">
+    <div class="empty-state">
+      <div class="empty-mark" aria-hidden="true">
+        <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 205 95 C 150 40, 70 55, 62 115 C 55 165, 100 195, 155 185" fill="none" stroke="#9aa4bd" stroke-width="20" stroke-linecap="round"/>
+          <circle cx="205" cy="95" r="22" fill="#f0a830"/>
+          <text x="66" y="232" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="170" fill="#9aa4bd">R</text>
+        </svg>
+      </div>
+      <p>Selecione uma conversa ou um grupo para começar</p>
+    </div>
+  </section>
+
+  <section class="chat" id="chat-active" hidden>
+    <header class="chat-header">
+      <div class="chat-header-info">
+        <span class="avatar" id="chat-avatar"></span>
+        <div>
+          <div class="chat-title" id="chat-title"></div>
+          <div class="chat-subtitle" id="chat-subtitle"></div>
+        </div>
+      </div>
+      <div class="chat-header-actions">
+        <button id="info-toggle-btn" class="icon-btn ripple-host" title="Informações">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="messages" id="messages"></div>
+    <div class="typing-indicator" id="typing-indicator" hidden>digitando…</div>
+    <div class="recording-bar" id="recording-bar" hidden>
+      <span class="recording-dot"></span>
+      <span id="recording-time">0:00</span>
+      <span class="recording-label">Gravando áudio…</span>
+      <button type="button" id="recording-cancel" class="ghost-btn">Cancelar</button>
+      <button type="button" id="recording-stop" class="primary-btn">Enviar áudio</button>
+    </div>
+    <form class="composer" id="composer">
+      <input type="file" id="photo-input" accept="image/*" hidden />
+      <input type="file" id="camera-input" accept="image/*" capture="environment" hidden />
+      <button type="button" id="attach-btn" class="icon-btn" title="Anexar foto">📎</button>
+      <button type="button" id="camera-btn" class="icon-btn" title="Tirar foto">📷</button>
+      <button type="button" id="mic-btn" class="icon-btn" title="Gravar áudio">🎤</button>
+      <textarea id="composer-input" placeholder="Escreva uma mensagem" rows="1"></textarea>
+      <button type="submit" class="ripple-host">Enviar</button>
+    </form>
+  </section>
+
+  <section class="photo-library" id="photo-library" hidden>
+    <div class="photo-library-header">
+      <h1>Biblioteca de fotos</h1>
+    </div>
+    <div class="photo-library-grid" id="photo-library-grid"></div>
+  </section>
+
+  <section class="supervision-view" id="supervision-view" hidden>
+    <div class="supervision-sidebar">
+      <div class="list-panel-header">
+        <button id="supervision-back-btn" class="icon-btn ripple-host" hidden title="Voltar para colaboradores">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <h1 id="supervision-sidebar-title">Colaboradores</h1>
+      </div>
+      <div class="list-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="supervision-search" type="text" placeholder="Buscar colaborador" autocomplete="off" />
+      </div>
+      <div class="list" id="supervision-list"></div>
+    </div>
+    <div class="supervision-thread-area">
+      <div class="empty-state" id="supervision-empty">
+        <div class="empty-mark" aria-hidden="true">
+          <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 205 95 C 150 40, 70 55, 62 115 C 55 165, 100 195, 155 185" fill="none" stroke="#9aa4bd" stroke-width="20" stroke-linecap="round"/>
+            <circle cx="205" cy="95" r="22" fill="#f0a830"/>
+            <text x="66" y="232" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="170" fill="#9aa4bd">R</text>
+          </svg>
+        </div>
+        <p>Escolha um colaborador e depois uma conversa para visualizar</p>
+      </div>
+      <div class="chat supervision-thread" id="supervision-thread" hidden>
+        <header class="chat-header">
+          <div class="chat-header-info">
+            <span class="avatar" id="supervision-thread-avatar"></span>
+            <div>
+              <div class="chat-title" id="supervision-thread-title"></div>
+              <div class="chat-subtitle supervision-badge">Modo administrador · somente leitura</div>
+            </div>
+          </div>
+        </header>
+        <div class="messages" id="supervision-messages"></div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="info-panel" id="info-panel" hidden>
+    <div class="info-panel-header">
+      <span>Informações</span>
+      <button id="info-close-btn" class="icon-btn ripple-host" title="Fechar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="info-panel-body">
+      <div class="info-avatar-wrap">
+        <span class="avatar" id="info-avatar"></span>
+        <div class="info-name" id="info-name"></div>
+        <div class="info-sub" id="info-sub"></div>
+      </div>
+
+      <div id="info-manage-wrap" hidden>
+        <button id="info-manage-btn" class="ghost-btn ripple-host" style="width:100%">Gerenciar membros</button>
+      </div>
+
+      <div class="info-section" id="info-members-section" hidden>
+        <div class="info-section-title">Membros</div>
+        <div id="info-members-list" class="info-members-list"></div>
+      </div>
+
+      <div class="info-section">
+        <div class="info-section-title">Mídia</div>
+        <div id="info-media-grid" class="info-media-grid"></div>
+        <p class="info-media-empty" id="info-media-empty" hidden>Nenhuma foto enviada ainda.</p>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- nova conversa -->
+<div class="modal-overlay" id="new-chat-modal" hidden>
+  <div class="modal">
+    <h2>Nova conversa</h2>
+    <div class="list-search modal-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="new-chat-search" type="text" placeholder="Buscar colaborador" autocomplete="off" />
+    </div>
+    <div id="new-chat-list" class="members-list new-chat-list"></div>
+    <div class="modal-actions">
+      <button type="button" class="ghost-btn" data-close="new-chat-modal">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- visualizador de foto -->
+<div class="modal-overlay" id="photo-lightbox" hidden>
+  <div class="modal photo-lightbox-modal">
+    <img id="lightbox-image" alt="Foto enviada" />
+    <div class="lightbox-info">
+      <div class="lightbox-sender" id="lightbox-sender"></div>
+      <div class="lightbox-meta" id="lightbox-meta"></div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="ghost-btn" data-close="photo-lightbox">Fechar</button>
+      <button type="button" class="primary-btn ripple-host" id="lightbox-reply-btn">Responder nessa conversa</button>
+    </div>
+  </div>
+</div>
+
+<!-- alterar senha -->
+<div class="modal-overlay" id="password-modal" hidden>
+  <div class="modal">
+    <h2>Alterar minha senha</h2>
+    <form id="password-form">
+      <label>Senha atual</label>
+      <input type="password" id="pwd-current" required />
+      <label>Nova senha</label>
+      <input type="password" id="pwd-new" required minlength="6" />
+      <p class="modal-error" id="pwd-error"></p>
+      <div class="modal-actions">
+        <button type="button" class="ghost-btn" data-close="password-modal">Cancelar</button>
+        <button type="submit" class="primary-btn">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- membros do grupo -->
+<div class="modal-overlay" id="members-modal" hidden>
+  <div class="modal">
+    <h2 id="members-title">Membros do grupo</h2>
+    <div id="members-list" class="members-list"></div>
+    <div id="members-admin-add" class="members-add" hidden>
+      <label>Adicionar colaborador</label>
+      <div class="inline-row">
+        <select id="members-add-select"></select>
+        <button type="button" id="members-add-btn" class="primary-btn">Adicionar</button>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="ghost-btn" data-close="members-modal">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- configurações -->
+<div class="modal-overlay" id="admin-modal" hidden>
+  <div class="modal modal-wide">
+    <div class="modal-header-row">
+      <h2>Configurações</h2>
+      <button type="button" class="ghost-btn" data-close="admin-modal">Fechar</button>
+    </div>
+    <div class="tabs admin-tabs">
+      <span class="tab-indicator" id="admin-tab-indicator"></span>
+      <button class="tab active" data-admin-tab="users">Usuários</button>
+      <button class="tab" data-admin-tab="create-user">Criação de usuários</button>
+      <button class="tab" data-admin-tab="groups">Grupos</button>
+    </div>
+
+    <div id="admin-users" class="admin-panel">
+      <table class="admin-table" id="users-table">
+        <thead><tr><th>Nome</th><th>Usuário</th><th>Função</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div id="admin-create-user" class="admin-panel" hidden>
+      <form id="new-user-form" class="admin-form">
+        <div class="admin-form-grid">
+          <div><label>Usuário</label><input id="nu-username" required /></div>
+          <div><label>Nome de exibição</label><input id="nu-displayname" required /></div>
+          <div><label>Senha temporária</label><input id="nu-password" type="text" required minlength="6" /></div>
+          <div>
+            <label>Função</label>
+            <select id="nu-role">
+              <option value="user">Colaborador</option>
+              <option value="admin">Administrador</option>
+            </select>
+          </div>
+          <div><label>E-mail</label><input id="nu-email" type="email" placeholder="colaborador@empresa.com" /></div>
+          <div><label>Telefone</label><input id="nu-phone" type="tel" placeholder="(00) 00000-0000" /></div>
+          <div><label>CPF</label><input id="nu-cpf" type="text" placeholder="000.000.000-00" /></div>
+          <div><label>Data de nascimento</label><input id="nu-birthdate" type="date" /></div>
+          <div><label>Setor</label><input id="nu-sector" type="text" placeholder="Ex.: Financeiro, RH, TI..." /></div>
+        </div>
+        <p class="modal-error" id="nu-error"></p>
+        <button type="submit" class="primary-btn">Cadastrar colaborador</button>
+      </form>
+    </div>
+
+    <div id="admin-groups" class="admin-panel" hidden>
+      <form id="new-group-form" class="admin-form">
+        <div><label>Nome do grupo</label><input id="ng-name" required /></div>
+        <div><label>Descrição (opcional)</label><input id="ng-description" /></div>
+        <label>Membros iniciais</label>
+        <div id="ng-members" class="checkbox-grid"></div>
+        <p class="modal-error" id="ng-error"></p>
+        <button type="submit" class="primary-btn">Criar grupo</button>
+      </form>
+      <div class="admin-groups-list" id="admin-groups-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- editar dados do colaborador -->
+<div class="modal-overlay" id="edit-user-modal" hidden>
+  <div class="modal">
+    <h2>Dados de <span id="eu-name-label"></span></h2>
+    <form id="edit-user-form">
+      <div class="admin-form-grid">
+        <div><label>E-mail</label><input id="eu-email" type="email" placeholder="colaborador@empresa.com" /></div>
+        <div><label>Telefone</label><input id="eu-phone" type="tel" placeholder="(00) 00000-0000" /></div>
+        <div><label>CPF</label><input id="eu-cpf" type="text" placeholder="000.000.000-00" /></div>
+        <div><label>Data de nascimento</label><input id="eu-birthdate" type="date" /></div>
+        <div><label>Setor</label><input id="eu-sector" type="text" placeholder="Ex.: Financeiro, RH, TI..." /></div>
+      </div>
+      <p class="modal-error" id="eu-error"></p>
+      <div class="modal-actions">
+        <button type="button" class="ghost-btn" data-close="edit-user-modal">Cancelar</button>
+        <button type="submit" class="primary-btn">Salvar dados</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/js/socket.io.min.js"></script>
+<script src="/js/api-config.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

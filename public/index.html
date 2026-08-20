@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>REDEIOL</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+<script src="/js/api-config.js"></script>
+<script>
+  // ponto de entrada do app empacotado (Capacitor) — decide se cai no login ou já vai pro chat
+  fetch(window.apiUrl('/api/me'), { credentials: 'include' })
+    .then(function (r) { location.replace(r.ok ? 'app.html' : 'login.html'); })
+    .catch(function () { location.replace('login.html'); });
+</script>
+</body>
+</html>

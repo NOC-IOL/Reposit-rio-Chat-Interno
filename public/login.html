@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>REDEIOL</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="stylesheet" href="/css/login.css" />
+</head>
+<body>
+  <div class="screen">
+    <aside class="brand">
+      <div class="brand-grid" aria-hidden="true"></div>
+      <div class="brand-content">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 205 95 C 150 40, 70 55, 62 115 C 55 165, 100 195, 155 185" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
+            <circle cx="205" cy="95" r="18" fill="#f0a830"/>
+            <text x="66" y="232" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="170" fill="#ffffff">R</text>
+          </svg>
+        </div>
+        <span class="brand-name">REDEIOL</span>
+      </div>
+      <div class="brand-footer">Uso restrito a colaboradores autorizados.</div>
+    </aside>
+
+    <main class="access">
+      <div class="access-box">
+        <span class="access-label">Acesso</span>
+        <h1>Entrar</h1>
+        <p class="access-sub">Use o usuário e a senha fornecidos pela administração.</p>
+
+        <form id="login-form" autocomplete="on">
+          <label for="username">Usuário</label>
+          <input id="username" name="username" type="text" autocomplete="username" required autofocus />
+
+          <label for="password">Senha</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required />
+
+          <label class="remember">
+            <input id="remember" type="checkbox" />
+            <span>Manter conectado neste dispositivo</span>
+          </label>
+
+          <button type="submit" id="submit-btn" class="ripple-host">Entrar</button>
+          <p class="error" id="error-msg" role="alert"></p>
+        </form>
+
+        <p class="help">Esqueceu a senha? Fale com o administrador do sistema.</p>
+      </div>
+      <div class="access-footnote">RedeIOL · v1.0 — uso interno</div>
+    </main>
+  </div>
+
+  <script src="/js/api-config.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

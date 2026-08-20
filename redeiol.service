@@ -1,0 +1,21 @@
+[Unit]
+Description=RedeIOL - chat interno
+After=network.target
+
+[Service]
+Type=simple
+# ajuste o caminho abaixo para onde você extraiu os arquivos na VM
+WorkingDirectory=/opt/redeiol
+ExecStart=/usr/bin/node server/index.js
+Restart=on-failure
+RestartSec=3
+
+# ajuste para o usuário/grupo linux que deve rodar o app (nunca use root)
+User=redeiol
+Group=redeiol
+
+# variáveis de ambiente opcionais (o app também lê tudo de config.json)
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target
